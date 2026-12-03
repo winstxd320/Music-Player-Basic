@@ -19,9 +19,14 @@
 		<AndroidCreatePackagePerAbi>false</AndroidCreatePackagePerAbi>
 	</PropertyGroup>
 
-	<!-- Configuración específica para que el APK funcione en cualquier teléfono -->
+	<!-- Configuración específica para que el APK funcione en cualquier teléfono y se firme en Release -->
 	<PropertyGroup Condition="'$(Configuration)' == 'Release'">
 		<RuntimeIdentifiers>android-arm64;android-arm</RuntimeIdentifiers>
+		<AndroidKeyStore>true</AndroidKeyStore>
+		<AndroidSigningKeyStore>Platforms\Android\winstxd320-release.keystore</AndroidSigningKeyStore>
+		<AndroidSigningKeyAlias>winstxd320</AndroidSigningKeyAlias>
+		<AndroidSigningKeyPass>afw#memdm</AndroidSigningKeyPass>
+		<AndroidSigningStorePass>afw#memdm</AndroidSigningStorePass>
 	</PropertyGroup>
 
 	<!-- Firmar automáticamente el APK al compilar (Debug o Release) y asegurar que ambos archivos .apk estén firmados -->
